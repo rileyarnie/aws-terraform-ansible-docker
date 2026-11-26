@@ -1,0 +1,9 @@
+#local terraform directory
+terraform/.terraform/*
+
+#terraform state files
+terraform/*.tfstate
+terraform/*.tfstate.*
+
+#terraform variable files
+terraform/*.tfvars
