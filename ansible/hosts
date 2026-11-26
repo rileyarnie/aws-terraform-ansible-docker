@@ -1,2 +1,2 @@
 [docker_server]
-54.167.52.75 ansible_ssh_private_key_file=/Users/arnoldkibira/.ssh/id_rsa.pub ansible_user=ec2-user
+34.207.80.201 ansible_ssh_private_key_file=/Users/arnoldkibira/.ssh/id_rsa.pub ansible_user=ec2-user

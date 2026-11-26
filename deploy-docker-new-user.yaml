@@ -13,8 +13,19 @@
         name: docker
         state: started
 
+- name: Create new linux user
+  hosts: docker_server
+  become: yes
+  tasks:
+    - name: Create new linux user
+      user:
+        name: riley
+        groups: adm,docker
+
 - name: Install Docker-compose
   hosts: docker_server
+  become: yes
+  become_user: riley
   tasks:
     - name: Create docker-compose directory
       file:
@@ -29,28 +40,22 @@
         dest: ~/.docker/cli-plugins/docker-compose
         mode: +x
 
-- name: Add ec2-user to docker group
-  hosts: docker_server
-  become: yes
-  tasks:
-    - name: Add ec2-user to docker group
-      user:
-        name: ec2-user
-        groups: docker
-        append: yes
-    - name: Reconnect to server session
-      meta: reset_connection
-
 - name: Start docker containers
   hosts: docker_server
+  become: yes
+  become_user: riley
   vars_files:
     - project-vars
   tasks:
     - name: Copy docker compose
       copy:
-        src: "/Users/arnoldkibira/Downloads/torrents/Docker & Kubernetes - The Practical Guide 2025 Jan Update/06 - Docker Compose Elegant Multi-Container Orchestration/107 compose-02-finished/compose-02-finished/docker-compose.yaml"
-        dest: /home/ec2-user/docker-compose.yaml
+        src: "docker-compose.yaml"
+        dest: /home/riley/docker-compose.yaml
     - name: Docker login
       docker_login:
         username: arnoldkibira
         password: "{{docker_password}}"
+    - name: Start containers from compose
+      community.docker.docker_compose_v2:
+        project_src: /home/riley
+        state: present
