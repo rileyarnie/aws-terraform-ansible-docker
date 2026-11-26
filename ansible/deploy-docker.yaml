@@ -41,8 +41,17 @@
     - name: Reconnect to server session
       meta: reset_connection
 
-- name: Test docker pull
+- name: Start docker containers
   hosts: docker_server
+  vars_prompt:
+    - name: docker_password
+      prompt: Enter docker registry password
   tasks:
-    - name: Pull redis
-      command: docker pull redis
+    - name: Copy docker compose
+      copy:
+        src: "/Users/arnoldkibira/Downloads/torrents/Docker & Kubernetes - The Practical Guide 2025 Jan Update/06 - Docker Compose Elegant Multi-Container Orchestration/107 compose-02-finished/compose-02-finished/docker-compose.yaml"
+        dest: /home/ec2-user/docker-compose.yaml
+    - name: Docker login
+      docker_login:
+        username: arnoldkibira
+        password: "{{docker_password}}"
