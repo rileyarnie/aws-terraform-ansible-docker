@@ -7,3 +7,7 @@ terraform/*.tfstate.*
 
 #terraform variable files
 terraform/*.tfvars
+
+
+#ansible variable file
+ansible/project-vars
