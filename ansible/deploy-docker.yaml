@@ -8,6 +8,10 @@
         name: docker
         update_cache: yes
         state: present
+    - name: Start docker daemon
+      systemd:
+        name: docker
+        state: started
 
 - name: Install Docker-compose
   hosts: docker_server
@@ -24,15 +28,6 @@
         url: "https://github.com/docker/compose/releases/latest/download/docker-compose-linux-{{remote_arch.stdout}}"
         dest: ~/.docker/cli-plugins/docker-compose
         mode: +x
-
-- name: Start docker
-  hosts: docker_server
-  become: yes
-  tasks:
-    - name: Start docker daemon
-      systemd:
-        name: docker
-        state: started
 
 - name: Add ec2-user to docker group
   hosts: docker_server
