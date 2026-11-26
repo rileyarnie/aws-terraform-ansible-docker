@@ -1,5 +1,5 @@
 provider "aws" {
-  region = "us-east-2"
+  region = "us-east-1"
 }
 
 variable vpc_cidr_block {}
@@ -77,6 +77,10 @@ data "aws_ami" "latest-amazon-linux-image"{
   most_recent = true
   owners = ["amazon"]
 filter {
+    name   = "name"
+    values = ["al2023-ami-*-x86_64"]
+  }
+filter {
   name = "virtualization-type"
   values = ["hvm"]
 }
@@ -89,7 +93,8 @@ resource "aws_key_pair" "ssh-key" {
 }
 
 resource "aws_instance" "app-server"{
-  ami = "ami-0aacbf72109c53c0c"
+  # ami = "ami-0ed59cbb87dfa8dba"
+  ami = data.aws_ami.latest-amazon-linux-image.id
   instance_type = var.instance_type
 
   subnet_id = aws_subnet.app-subnet-1.id
