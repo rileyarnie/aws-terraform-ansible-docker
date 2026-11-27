@@ -3,7 +3,7 @@
 
 A hands-on DevOps project focused on automating AWS infrastructure provisioning and application deployment.
 
-The project uses **Terraform** to provision AWS resources, including a VPC, subnet, internet gateway, route table, security group, and EC2 instance. **Ansible** is then used to connect to the EC2 instance over SSH, install and configure Docker, and deploy containerized applications using Docker Compose.
+The project uses **Terraform** to provision AWS resources, including a VPC, subnet, internet gateway, route table, security group, and EC2 instance. **Ansible** is then used to connect to the EC2 instance over SSH, install and configure Docker and deploy containerized applications using Docker Compose.
 
 The deployment includes Nginx and Redis running in separate containers, communicating through a custom Docker network.
 
