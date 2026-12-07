@@ -269,7 +269,3 @@ ansible-playbook -i ansible/hosts deploy-docker-new-user.yaml --ask-vault-pass
 - **Port 8080 not accessible:** confirm security group ingress allows `8080`, container is running (`docker ps`), and you are using the EC2 public IP.
 - **Terraform apply fails:** validate AWS credentials/region, variable values, and AMI/key pair settings.
 - **Docker login fails:** verify Docker Hub credentials in `ansible/project-vars` and use a token/password that is valid.
-
-## License
-
-No license file is currently included in this repository. Add a `LICENSE` file (for example, MIT) if you plan to share or reuse this project publicly.
