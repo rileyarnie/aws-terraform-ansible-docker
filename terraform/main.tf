@@ -1,6 +1,6 @@
-provider "aws" {
-  region = "us-east-1"
-}
+# provider "aws" {
+#   region = "us-east-1"
+# }
 
 variable vpc_cidr_block {}
 variable subnet_cidr_block {}
@@ -8,11 +8,12 @@ variable avail_zone {}
 variable environment {}
 variable ip {}
 variable instance_type{}
-variable key_name {}
-variable public_key_location{}
+# variable key_name {}
+# variable public_key_location{}
 
 resource "aws_vpc" "app-vpc" {
   cidr_block = var.vpc_cidr_block
+  enable_dns_hostnames = true
   tags = {
     Name: "${var.environment}-vpc"
   }
@@ -86,14 +87,13 @@ filter {
 }
 }
 
-resource "aws_key_pair" "ssh-key" {
-  key_name = "server-key"
-  public_key = file(var.public_key_location)
+# resource "aws_key_pair" "ssh-key" {
+#   key_name = "server-key"
+#   public_key = file(var.public_key_location)
 
-}
+# }
 
 resource "aws_instance" "app-server"{
-  # ami = "ami-0ed59cbb87dfa8dba"
   ami = data.aws_ami.latest-amazon-linux-image.id
   instance_type = var.instance_type
 
@@ -102,18 +102,42 @@ resource "aws_instance" "app-server"{
   availability_zone = var.avail_zone
 
   associate_public_ip_address = true
-  key_name = aws_key_pair.ssh-key.key_name
+  # key_name = aws_key_pair.ssh-key.key_name
 
   tags={
     Name: "${var.environment}-server"
   }
 }
 
+resource "aws_instance" "app-server-two"{
+  ami = data.aws_ami.latest-amazon-linux-image.id
+  instance_type = var.instance_type
 
-output "aws_ami_id" {
-    value = data.aws_ami.latest-amazon-linux-image.id
+  subnet_id = aws_subnet.app-subnet-1.id
+  vpc_security_group_ids = ["${aws_default_security_group.app-default-sg.id}"]
+  availability_zone = var.avail_zone
+
+  associate_public_ip_address = true
+  # key_name = aws_key_pair.ssh-key.key_name
+
+  tags={
+    Name: "${var.environment}-server-two"
+  }
 }
 
-output "ec2_public_ip" {
-  value = aws_instance.app-server.public_ip
+resource "aws_instance" "app-server-three"{
+  ami = data.aws_ami.latest-amazon-linux-image.id
+  instance_type = var.instance_type
+
+  subnet_id = aws_subnet.app-subnet-1.id
+  vpc_security_group_ids = ["${aws_default_security_group.app-default-sg.id}"]
+  availability_zone = var.avail_zone
+
+  associate_public_ip_address = true
+  # key_name = aws_key_pair.ssh-key.key_name
+
+  tags={
+    Name: "${var.environment}-server-three"
+  }
 }
+
